@@ -130,3 +130,15 @@ model Message {
   @@index([isRead, createdAt])
   @@map("messages")
 }
+/// โจทย์ภาษา C: ผลการทำแบบทดสอบไม่ปะปนกับข้อความจากฟอร์มติดต่อ
+model CBasicsSubmission {
+  id          String    @id @map("_id")
+  nickname    String
+  answers     String[]
+  correct     Boolean[]
+  score       Int
+  createdAt   DateTime  @default(now())
+  deliveredAt DateTime?
+
+  @@map("c_basics_submissions")
+}

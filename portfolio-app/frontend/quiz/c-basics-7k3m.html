@@ -22,7 +22,18 @@ label:has(input:checked){border-color:var(--accent);background:var(--selected)}
 label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 input{flex:none;margin:.35rem 0 0;accent-color:var(--accent)}
 pre{overflow-x:auto;background:var(--bg);padding:.85rem;border-radius:.5rem;font-size:.88rem}
+
+.nick{display:grid;gap:.3rem;margin:0 0 1.5rem;max-width:21rem}
+.nick input{font:inherit;padding:.55rem .75rem;border:1px solid var(--stroke);border-radius:.55rem;background:var(--surface);color:var(--text)}
+button{font:inherit;font-weight:700;padding:.6rem 1.2rem;min-height:44px;border:2px solid var(--accent);border-radius:.55rem;background:var(--selected);color:var(--text);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+#quiz-result{margin-top:1.25rem;border:1px solid var(--stroke);background:var(--surface);border-radius:.9rem;padding:1rem}
+#quiz-result h2{margin-top:0}
+#quiz-result ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.4rem}
+.correct{font-weight:700}
+.incorrect{text-decoration:underline}
 </style>
+<script src="./c-basics-7k3m.js" defer></script>
 </head>
 <body>
 <main>
@@ -30,70 +41,75 @@ pre{overflow-x:auto;background:var(--bg);padding:.85rem;border-radius:.5rem;font
 <p>ภาษา C · ระดับเริ่มต้น</p>
 <h1>แบบทดสอบวัดพื้นฐานภาษา C</h1>
 <p>มี 10 ข้อ เลือกคำตอบที่เหมาะสมที่สุดข้อละหนึ่งตัวเลือก</p>
-<p>หน้านี้ไม่บันทึกหรือส่งคำตอบ</p>
+<p>หลังส่งจะเห็นคะแนนและสถานะถูกหรือผิดรายข้อ ชื่อเล่นและคำตอบจะส่งให้เจ้าของแบบทดสอบ</p>
 </header>
+<form id="quiz" method="post" action="/api/c-basics/submit">
+<div class="nick">
+<label for="quiz-nickname">ชื่อเล่น (ไม่ต้องใส่ชื่อจริง)</label>
+<input id="quiz-nickname" name="nickname" type="text" required maxlength="32" autocomplete="off">
+</div>
 <fieldset>
 <legend><span>1.</span> โครงสร้างภาษา C มาตรฐาน จะเริ่มต้นรันคำสั่งแรกสุดจากฟังก์ชันใดเสมอ?</legend>
-<label><input type="radio" name="q1" value="A"><span><b>A.</b> start()</span></label>
-<label><input type="radio" name="q1" value="B"><span><b>B.</b> init()</span></label>
-<label><input type="radio" name="q1" value="C"><span><b>C.</b> main()</span></label>
-<label><input type="radio" name="q1" value="D"><span><b>D.</b> program()</span></label>
+<label><input type="radio" required name="q1" value="A"><span><b>A.</b> start()</span></label>
+<label><input type="radio" required name="q1" value="B"><span><b>B.</b> init()</span></label>
+<label><input type="radio" required name="q1" value="C"><span><b>C.</b> main()</span></label>
+<label><input type="radio" required name="q1" value="D"><span><b>D.</b> program()</span></label>
 </fieldset>
 <fieldset>
 <legend><span>2.</span> หากต้องการประกาศตัวแปรสำหรับเก็บค่าตัวเลขทศนิยม (เช่น 3.14) ควรเลือกใช้ Data Type ใด?</legend>
-<label><input type="radio" name="q2" value="A"><span><b>A.</b> int</span></label>
-<label><input type="radio" name="q2" value="B"><span><b>B.</b> char</span></label>
-<label><input type="radio" name="q2" value="C"><span><b>C.</b> float</span></label>
-<label><input type="radio" name="q2" value="D"><span><b>D.</b> void</span></label>
+<label><input type="radio" required name="q2" value="A"><span><b>A.</b> int</span></label>
+<label><input type="radio" required name="q2" value="B"><span><b>B.</b> char</span></label>
+<label><input type="radio" required name="q2" value="C"><span><b>C.</b> float</span></label>
+<label><input type="radio" required name="q2" value="D"><span><b>D.</b> void</span></label>
 </fieldset>
 <fieldset>
 <legend><span>3.</span> ผลลัพธ์ของนิพจน์ int x = 10 / 3; ในภาษา C ตัวแปร x จะเก็บค่าใด?</legend>
-<label><input type="radio" name="q3" value="A"><span><b>A.</b> 3.33</span></label>
-<label><input type="radio" name="q3" value="B"><span><b>B.</b> 3</span></label>
-<label><input type="radio" name="q3" value="C"><span><b>C.</b> 4</span></label>
-<label><input type="radio" name="q3" value="D"><span><b>D.</b> 1</span></label>
+<label><input type="radio" required name="q3" value="A"><span><b>A.</b> 3.33</span></label>
+<label><input type="radio" required name="q3" value="B"><span><b>B.</b> 3</span></label>
+<label><input type="radio" required name="q3" value="C"><span><b>C.</b> 4</span></label>
+<label><input type="radio" required name="q3" value="D"><span><b>D.</b> 1</span></label>
 </fieldset>
 <fieldset>
 <legend><span>4.</span> ตัวดำเนินการใดในภาษา C ที่ใช้สำหรับ &quot;เปรียบเทียบว่าค่าเท่ากันหรือไม่&quot; ในเงื่อนไข if?</legend>
-<label><input type="radio" name="q4" value="A"><span><b>A.</b> =</span></label>
-<label><input type="radio" name="q4" value="B"><span><b>B.</b> ==</span></label>
-<label><input type="radio" name="q4" value="C"><span><b>C.</b> !=</span></label>
-<label><input type="radio" name="q4" value="D"><span><b>D.</b> ===</span></label>
+<label><input type="radio" required name="q4" value="A"><span><b>A.</b> =</span></label>
+<label><input type="radio" required name="q4" value="B"><span><b>B.</b> ==</span></label>
+<label><input type="radio" required name="q4" value="C"><span><b>C.</b> !=</span></label>
+<label><input type="radio" required name="q4" value="D"><span><b>D.</b> ===</span></label>
 </fieldset>
 <fieldset>
 <legend><span>5.</span> ลูป for (int i = 0; i &lt; 5; i++) จะทำงานทั้งหมดกี่รอบ?</legend>
-<label><input type="radio" name="q5" value="A"><span><b>A.</b> 4 รอบ</span></label>
-<label><input type="radio" name="q5" value="B"><span><b>B.</b> 5 รอบ</span></label>
-<label><input type="radio" name="q5" value="C"><span><b>C.</b> 6 รอบ</span></label>
-<label><input type="radio" name="q5" value="D"><span><b>D.</b> วนไม่รู้จบ (Infinite Loop)</span></label>
+<label><input type="radio" required name="q5" value="A"><span><b>A.</b> 4 รอบ</span></label>
+<label><input type="radio" required name="q5" value="B"><span><b>B.</b> 5 รอบ</span></label>
+<label><input type="radio" required name="q5" value="C"><span><b>C.</b> 6 รอบ</span></label>
+<label><input type="radio" required name="q5" value="D"><span><b>D.</b> วนไม่รู้จบ (Infinite Loop)</span></label>
 </fieldset>
 <fieldset>
 <legend><span>6.</span> หากประกาศ Array int arr[4] = {10, 20, 30, 40}; ค่าของ arr[2] คือตัวเลขใด?</legend>
-<label><input type="radio" name="q6" value="A"><span><b>A.</b> 10</span></label>
-<label><input type="radio" name="q6" value="B"><span><b>B.</b> 20</span></label>
-<label><input type="radio" name="q6" value="C"><span><b>C.</b> 30</span></label>
-<label><input type="radio" name="q6" value="D"><span><b>D.</b> 40</span></label>
+<label><input type="radio" required name="q6" value="A"><span><b>A.</b> 10</span></label>
+<label><input type="radio" required name="q6" value="B"><span><b>B.</b> 20</span></label>
+<label><input type="radio" required name="q6" value="C"><span><b>C.</b> 30</span></label>
+<label><input type="radio" required name="q6" value="D"><span><b>D.</b> 40</span></label>
 </fieldset>
 <fieldset>
 <legend><span>7.</span> คำสั่ง break; เมื่อถูกเรียกใช้ภายในลูป while หรือ for จะส่งผลอย่างไร?</legend>
-<label><input type="radio" name="q7" value="A"><span><b>A.</b> ข้ามการทำงานของรอบปัจจุบันไปเริ่มรอบถัดไปทันที</span></label>
-<label><input type="radio" name="q7" value="B"><span><b>B.</b> หยุดการทำงานและออกจากลูปนั้นทันที</span></label>
-<label><input type="radio" name="q7" value="C"><span><b>C.</b> หยุดการทำงานของทั้งโปรแกรมทันที</span></label>
-<label><input type="radio" name="q7" value="D"><span><b>D.</b> รีเซ็ตค่าตัวแปรนับรอบกลับเป็น 0</span></label>
+<label><input type="radio" required name="q7" value="A"><span><b>A.</b> ข้ามการทำงานของรอบปัจจุบันไปเริ่มรอบถัดไปทันที</span></label>
+<label><input type="radio" required name="q7" value="B"><span><b>B.</b> หยุดการทำงานและออกจากลูปนั้นทันที</span></label>
+<label><input type="radio" required name="q7" value="C"><span><b>C.</b> หยุดการทำงานของทั้งโปรแกรมทันที</span></label>
+<label><input type="radio" required name="q7" value="D"><span><b>D.</b> รีเซ็ตค่าตัวแปรนับรอบกลับเป็น 0</span></label>
 </fieldset>
 <fieldset>
 <legend><span>8.</span> สัญลักษณ์ &amp; เมื่อนำมาวางไว้หน้าชื่อตัวแปร เช่น &amp;num มีความหมายว่าอย่างไร?</legend>
-<label><input type="radio" name="q8" value="A"><span><b>A.</b> การดึงค่าที่เก็บอยู่ในตัวแปร num</span></label>
-<label><input type="radio" name="q8" value="B"><span><b>B.</b> การหาตำแหน่งที่อยู่ (Memory Address) ของตัวแปร num</span></label>
-<label><input type="radio" name="q8" value="C"><span><b>C.</b> การคูณค่าของ num ด้วย 2</span></label>
-<label><input type="radio" name="q8" value="D"><span><b>D.</b> การประกาศให้ num เป็นค่าคงที่</span></label>
+<label><input type="radio" required name="q8" value="A"><span><b>A.</b> การดึงค่าที่เก็บอยู่ในตัวแปร num</span></label>
+<label><input type="radio" required name="q8" value="B"><span><b>B.</b> การหาตำแหน่งที่อยู่ (Memory Address) ของตัวแปร num</span></label>
+<label><input type="radio" required name="q8" value="C"><span><b>C.</b> การคูณค่าของ num ด้วย 2</span></label>
+<label><input type="radio" required name="q8" value="D"><span><b>D.</b> การประกาศให้ num เป็นค่าคงที่</span></label>
 </fieldset>
 <fieldset>
 <legend><span>9.</span> หากประกาศ Pointer int *ptr; สัญลักษณ์ * ในบริบทนี้บอกให้ทราบว่า ptr คืออะไร?</legend>
-<label><input type="radio" name="q9" value="A"><span><b>A.</b> ตัวแปรที่เก็บข้อมูลประเภทตัวอักษร</span></label>
-<label><input type="radio" name="q9" value="B"><span><b>B.</b> ตัวแปรที่ทำหน้าที่เก็บ Memory Address ของตัวแปรชนิด int</span></label>
-<label><input type="radio" name="q9" value="C"><span><b>C.</b> ตัวแปรที่ใช้เก็บค่าผลคูณเท่านั้น</span></label>
-<label><input type="radio" name="q9" value="D"><span><b>D.</b> ตัวแปรแบบ Array หลายมิติ</span></label>
+<label><input type="radio" required name="q9" value="A"><span><b>A.</b> ตัวแปรที่เก็บข้อมูลประเภทตัวอักษร</span></label>
+<label><input type="radio" required name="q9" value="B"><span><b>B.</b> ตัวแปรที่ทำหน้าที่เก็บ Memory Address ของตัวแปรชนิด int</span></label>
+<label><input type="radio" required name="q9" value="C"><span><b>C.</b> ตัวแปรที่ใช้เก็บค่าผลคูณเท่านั้น</span></label>
+<label><input type="radio" required name="q9" value="D"><span><b>D.</b> ตัวแปรแบบ Array หลายมิติ</span></label>
 </fieldset>
 <fieldset>
 <legend><span>10.</span> โค้ดด้านล่างนี้จะแสดงผลลัพธ์ออกทางหน้าจอเป็นตัวเลขใด?</legend>
@@ -103,11 +119,19 @@ if (a &gt; 2 &amp;&amp; b &gt; 5) {
 } else {
     printf(&quot;2&quot;);
 }</code></pre>
-<label><input type="radio" name="q10" value="A"><span><b>A.</b> 1</span></label>
-<label><input type="radio" name="q10" value="B"><span><b>B.</b> 2</span></label>
-<label><input type="radio" name="q10" value="C"><span><b>C.</b> 12</span></label>
-<label><input type="radio" name="q10" value="D"><span><b>D.</b> Error ไม่สามารถคอมไพล์ได้</span></label>
+<label><input type="radio" required name="q10" value="A"><span><b>A.</b> 1</span></label>
+<label><input type="radio" required name="q10" value="B"><span><b>B.</b> 2</span></label>
+<label><input type="radio" required name="q10" value="C"><span><b>C.</b> 12</span></label>
+<label><input type="radio" required name="q10" value="D"><span><b>D.</b> Error ไม่สามารถคอมไพล์ได้</span></label>
 </fieldset>
+<button type="submit" id="submit-quiz" disabled>ส่งคำตอบ</button>
+<p id="quiz-status" role="status" aria-live="polite">กำลังตรวจว่าระบบพร้อมรับคำตอบ…</p>
+<noscript><p>กรุณาเปิด JavaScript เพื่อส่งคำตอบ</p></noscript>
+</form>
+<section id="quiz-result" hidden tabindex="-1" aria-labelledby="quiz-result-title">
+<h2 id="quiz-result-title">คะแนน</h2>
+<ol></ol>
+</section>
 </main>
 </body>
 </html>
